@@ -6254,7 +6254,7 @@ function dmiData(f){
   const pct = (f.pctFrein != null) ? f.pctFrein : ((f.masse && f.masseFreinee) ? Math.round(f.masseFreinee / f.masse * 100) : null);
   // Manuel T13 ETCS : au DMI, la vitesse la plus basse du parcours (Belgique / France)
   // Belgique et France seulement (le Luxembourg n'est pas pris en compte)
-  const idxSpeeds = String(f.indice || f.kvbCat || '').split(/\/|\|/).filter(seg => !/\b(LU|CFL|DE|NL|CH)\b/i.test(seg))
+  const idxSpeeds = String(f.indice || f.kvbCat || '').split(/\/|\|/).filter(seg => !/(LU|CFL|\bDE|\bNL|\bCH)\b/i.test(seg))
     .flatMap(seg => (seg.match(/\d{2,3}/g) || []).map(Number)).filter(v => v >= 40 && v <= 160);
   const vIdx = f.vmax || (idxSpeeds.length ? Math.min.apply(null, idxSpeeds) : null);
   const lims = [[vIdx, 'indice ' + (f.indice || f.kvbCat || '')], [f.vmaxBE, 'case 9 BE'], [f.vmaxFR, 'case 9 FR'], [f.nsBE, 'case 10 BE'], [f.nsFR, 'case 10 FR']].filter(x => x[0]).map(x => [Number(x[0]), x[1]]).sort((a,b) => a[0] - b[0]);
